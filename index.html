@@ -490,8 +490,15 @@ html,body{overflow-x:clip}
   .hero h1 em{font-size:.78em}
   .hero h1 .h1role{flex:0 0 auto;white-space:nowrap;letter-spacing:.02em;padding-right:10px}
 }
+.ld{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;animation:ldfail 0s 5s forwards}
+.ld svg{width:min(300px,60vw);aspect-ratio:879/717;overflow:visible;transition:transform .8s cubic-bezier(.7,0,.2,1)}
+.ld path{fill:none;stroke:var(--or);stroke-width:3px;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1}
+.ld b{font-family:var(--display);font-weight:400;font-size:clamp(40px,6vw,72px);line-height:1;color:var(--or);letter-spacing:.02em;transition:opacity .3s}
+.ld.go{background:transparent;transition:background .5s .35s}.ld.go b{opacity:0}.ld.go svg{transform:scale(18) rotate(40deg)}.ld.go path{transition:opacity .3s .5s;opacity:0}
+@keyframes ldfail{to{opacity:0;visibility:hidden}}
 </style>
 
+<div class="ld" aria-hidden="true"><svg viewBox="0 0 879 717"><path pathLength="1"/></svg><b>000</b></div>
 <!-- HOME -->
 <section class="view" id="v-home">
   <div class="hero">
@@ -1527,6 +1534,20 @@ addEventListener('blur',function(){document.documentElement.classList.remove('pr
 </script>
 
 <div class="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><img alt=""><button class="pv" aria-label="Previous"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><button class="nx" aria-label="Next"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button><button class="x" aria-label="Close"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="lbc"></span></div>
+<script>
+/* page loader: the star draws itself while a pixel counter runs 000-100, then the star grows and opens the page */
+(function(){
+  var ld=document.querySelector('.ld');if(!ld)return;
+  var sp=document.querySelector('.star path'),p=ld.querySelector('path'),b=ld.querySelector('b');
+  if(!sp||matchMedia('(prefers-reduced-motion:reduce)').matches){ld.remove();return}
+  p.setAttribute('d',sp.getAttribute('d'));ld.style.animation='none';
+  var T=1300,t0=performance.now(),loaded=document.readyState==='complete';addEventListener('load',function(){loaded=true});
+  function f(now){var k=Math.min(1,(now-t0)/T);if(!loaded&&k>.9)k=.9+(k-.9)*.2;var e=1-Math.pow(1-k,3);
+    p.style.strokeDashoffset=1-e;b.textContent=('00'+Math.round(e*100)).slice(-3);
+    if(k<1&&(now-t0)<4000)requestAnimationFrame(f);else{b.textContent='100';p.style.strokeDashoffset=0;ld.classList.add('go');setTimeout(function(){ld.remove()},1100)}}
+  requestAnimationFrame(f);
+})();
+</script>
 <script>
 /* lightbox: click any case image to view it large; arrows, keys and swipe move through the images of that case */
 (function(){
