@@ -145,7 +145,7 @@ a:focus-visible{outline:2px solid var(--or);outline-offset:3px}
 .vids figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .reels-h{margin:56px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(24px,2.6vw,36px);display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
 .reels-h small{font-family:var(--sans);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
-.tpl{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}.tpl figure{margin:0;outline:1px solid var(--line);outline-offset:-1px;background:var(--bg-2)}.tpl img{display:block;width:100%;height:auto;aspect-ratio:1}.tpl.tall img{aspect-ratio:1159/1545}@media (max-width:700px){.tpl{grid-template-columns:repeat(2,1fr);gap:10px}}.tpl .span2{grid-column:span 2}.tpl .span2{position:relative}.tpl .span2 img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+.tpl{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}.tpl figure{margin:0;outline:1px solid var(--line);outline-offset:-1px;background:var(--bg-2)}.tpl img{display:block;width:100%;height:auto;aspect-ratio:1}.tpl.tall img{aspect-ratio:1159/1545}.boards.firstday{margin-top:20px;max-width:760px}@media (max-width:700px){.tpl{grid-template-columns:repeat(2,1fr);gap:10px}}.tpl .span2{grid-column:span 2}.tpl .span2{position:relative}.tpl .span2 img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
 .lb{position:fixed;inset:0;z-index:65;display:none;align-items:center;justify-content:center;background:rgba(8,10,24,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .2s}
 .lb.open{display:flex}.lb.vis{opacity:1}
 .lb img{max-width:min(88vw,1400px);max-height:84vh;width:auto;height:auto;display:block;box-shadow:0 20px 60px rgba(0,0,0,.35);background:#fff}
@@ -336,7 +336,7 @@ a.ft-cta:hover .l2 i,a.ft-cta:focus-visible .l2 i{background:var(--or);color:#ff
   .skills ul:last-child{padding-left:14px}
   .skills li{font-size:14px;padding-bottom:8px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 
 /* star cursor follower */
 .sfol{position:fixed;left:0;top:0;z-index:60;width:30px;height:24px;margin:-12px 0 0 -15px;pointer-events:none;transition:opacity .2s;opacity:0}
@@ -667,15 +667,19 @@ html,body{overflow-x:clip}
           <li><b>Also:</b> 20+ landing pages, 80+ illustrations, 100+ animated web banners for Web3 and fintech campaigns, and branding for a crypto address verification product.</li>
         </ul>
         <div class="boards">
-          <figure><img src="img/aa-b1.jpg" alt="A-ADS: redesigned site pages, 80+ illustrations and 20+ landing pages" loading="lazy"><figcaption>Web design · 80+ illustrations · 20+ landing pages</figcaption></figure>
-          <figure><img src="img/aa-b4.jpg" alt="A-ADS mascot Adsy in different poses" loading="lazy"><figcaption>Mascot Adsy</figcaption></figure>
+          <figure><img src="img/as-w1.jpg" alt="A-ADS: redesigned site pages and landing pages" loading="lazy"><figcaption>Web design · 20+ landing pages</figcaption></figure>
+          <figure><img src="img/as-ch.jpg" alt="A-ADS mascot Adsy in different poses" loading="lazy"><figcaption>Mascot Adsy</figcaption></figure>
         </div>
-        <h3 class="reels-h">Social media<small>16 of 300+ posts</small></h3>
-        <div class="tpl"><figure><img src="img/as-s01.jpg" alt="A-ADS social post: Play-to-earn" loading="lazy"></figure><figure><img src="img/as-s02.jpg" alt="A-ADS social post: Amazon ad costs" loading="lazy"></figure><figure><img src="img/as-s03.jpg" alt="A-ADS social post: Casino ads" loading="lazy"></figure><figure><img src="img/as-s04.jpg" alt="A-ADS social post: Betting ads" loading="lazy"></figure><figure><img src="img/as-s05.jpg" alt="A-ADS social post: Black Friday" loading="lazy"></figure><figure><img src="img/as-s06.jpg" alt="A-ADS social post: Impressions" loading="lazy"></figure><figure><img src="img/as-s07.jpg" alt="A-ADS social post: Amazon traffic" loading="lazy"></figure><figure><img src="img/as-s08.jpg" alt="A-ADS social post: NFT ads" loading="lazy"></figure><figure><img src="img/as-s09.jpg" alt="A-ADS social post: AI recommendations" loading="lazy"></figure><figure><img src="img/as-s10.jpg" alt="A-ADS social post: Marketplace" loading="lazy"></figure><figure><img src="img/as-s11.jpg" alt="A-ADS social post: Mobile trends" loading="lazy"></figure><figure><img src="img/as-s12.jpg" alt="A-ADS social post: Myth busting" loading="lazy"></figure><figure><img src="img/as-s13.jpg" alt="A-ADS social post: Gambling ads" loading="lazy"></figure><figure><img src="img/as-s14.jpg" alt="A-ADS social post: HTML code" loading="lazy"></figure><figure><img src="img/as-s15.jpg" alt="A-ADS social post: Top ad networks" loading="lazy"></figure><figure><img src="img/as-s16.jpg" alt="A-ADS social post: POV" loading="lazy"></figure></div>
+        <h3 class="reels-h">Social media<small>300+ posts</small></h3>
+        <div class="tpl"><figure><img src="img/as-sm01.jpg" alt="A-ADS social post: Play-to-earn games" loading="lazy"></figure><figure><img src="img/as-sm02.jpg" alt="A-ADS social post: Black Friday promo" loading="lazy"></figure><figure><img src="img/as-sm03.jpg" alt="A-ADS social post: AI recommendations" loading="lazy"></figure><figure><img src="img/as-sm04.jpg" alt="A-ADS social post: Myth busting" loading="lazy"></figure><figure><img src="img/as-sm05.jpg" alt="A-ADS social post: Fresh update" loading="lazy"></figure><figure><img src="img/as-sm06.jpg" alt="A-ADS social post: Impressions" loading="lazy"></figure><figure><img src="img/as-sm07.jpg" alt="A-ADS social post: POV meme" loading="lazy"></figure><figure><img src="img/as-w2.jpg" alt="A-ADS mascot Adsy social graphic" loading="lazy"></figure></div>
+        <h3 class="reels-h">Blog illustrations<small>80+ illustrations</small></h3>
+        <div class="tpl"><figure><img src="img/as-il01.jpg" alt="A-ADS blog illustration: WordPress plugin" loading="lazy"></figure><figure><img src="img/as-il02.jpg" alt="A-ADS blog illustration: Amazon ad costs" loading="lazy"></figure><figure><img src="img/as-il03.jpg" alt="A-ADS blog illustration: Casino promotion" loading="lazy"></figure><figure><img src="img/as-il04.jpg" alt="A-ADS blog illustration: Betting app promotion" loading="lazy"></figure><figure><img src="img/as-il05.jpg" alt="A-ADS blog illustration: Dating app ads" loading="lazy"></figure><figure><img src="img/as-il06.jpg" alt="A-ADS blog illustration: Amazon listing traffic" loading="lazy"></figure><figure><img src="img/as-il07.jpg" alt="A-ADS blog illustration: NFT promotion" loading="lazy"></figure><figure><img src="img/as-il08.jpg" alt="A-ADS blog illustration: Marketplace" loading="lazy"></figure><figure><img src="img/as-il09.jpg" alt="A-ADS blog illustration: Mobile app trends" loading="lazy"></figure><figure><img src="img/as-il10.jpg" alt="A-ADS blog illustration: Gambling marketing" loading="lazy"></figure><figure><img src="img/as-il11.jpg" alt="A-ADS blog illustration: HTML ad code" loading="lazy"></figure><figure><img src="img/as-il12.jpg" alt="A-ADS blog illustration: Top ad networks" loading="lazy"></figure></div>
         <h3 class="reels-h">HR brand<small>Team anniversaries</small></h3>
         <div class="tpl"><figure><img src="img/as-h01.jpg" alt="A-ADS team anniversary post" loading="lazy"></figure><figure><img src="img/as-h02.jpg" alt="A-ADS team anniversary post" loading="lazy"></figure><figure><img src="img/as-h03.jpg" alt="A-ADS team anniversary post" loading="lazy"></figure><figure><img src="img/as-h04.jpg" alt="A-ADS team anniversary post" loading="lazy"></figure><figure><img src="img/as-h05.jpg" alt="A-ADS team anniversary post" loading="lazy"></figure><figure><img src="img/as-h06.jpg" alt="A-ADS team anniversary post" loading="lazy"></figure><figure><img src="img/as-h07.jpg" alt="A-ADS team anniversary post" loading="lazy"></figure><figure><img src="img/as-h08.jpg" alt="A-ADS team anniversary post" loading="lazy"></figure></div>
         <h3 class="reels-h">Employee stories<small>4 stories</small></h3>
         <div class="tpl tall"><figure><img src="img/as-t1.jpg" alt="A-ADS employee story" loading="lazy"></figure><figure><img src="img/as-t2.jpg" alt="A-ADS employee story" loading="lazy"></figure><figure><img src="img/as-t3.jpg" alt="A-ADS employee story" loading="lazy"></figure><figure><img src="img/as-t4.jpg" alt="A-ADS employee story" loading="lazy"></figure></div>
+        <h3 class="reels-h">First Day<small>Onboarding landing</small></h3>
+        <div class="boards firstday"><figure><img src="img/as-old.jpg" alt="A-ADS First Day landing for new employees" loading="lazy"></figure></div>
       </div>
     </div>
 
@@ -1295,10 +1299,10 @@ html,body{overflow-x:clip}
   var views={home:'v-home',work:'v-home',about:'v-home',contact:'v-home','a-ads-group':'v-a-ads-group',onebullex:'v-onebullex',games:'v-games',revgames:'v-revgames',travel:'v-travel',sports:'v-sports'};
   var titles={onebullex:'OneBull<em>Ex</em>',wordly:'Slovechki <em>for Sber</em>',park:'Theme park <em>for Rostelecom</em>'};
   function show(){
-    var h=(location.hash||'#home').slice(1); var id=views[h]||'v-home';
+    var h=(location.hash||'#home').slice(1); var id=views[h]||'v-home';var hv=document.getElementById('v-home'),wasHome=hv&&hv.classList.contains('on');
     document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('on',v.id===id)});
     if(id==='v-soon'){document.getElementById('soon-title').innerHTML=titles[h]||'Case'}
-    if(id==='v-home' && h!=='home' && document.getElementById(h)){document.getElementById(h).scrollIntoView()} else {window.scrollTo(0,0)}
+    if(id==='v-home' && h!=='home' && document.getElementById(h)){var el=document.getElementById(h);if(wasHome)el.scrollIntoView({behavior:'smooth'});else el.scrollIntoView({behavior:'instant'})} else {window.scrollTo({top:0,behavior:(wasHome&&id==='v-home')?'smooth':'instant'})}
   }
   window.addEventListener('hashchange',show); show();
 })();
