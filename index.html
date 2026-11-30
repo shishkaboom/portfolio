@@ -362,8 +362,9 @@ a.ft-cta:hover .l2 i,a.ft-cta:focus-visible .l2 i{background:var(--or);color:#ff
 .l-index .case:hover h3{transform:translateX(18px);color:var(--or)}
 .l-index .case:hover h3 i{color:var(--fg)}
 .l-index .case p{display:none}
-.l-index .case .pic{position:absolute;z-index:5;right:16%;top:50%;width:clamp(220px,28vw,420px);transform:translateY(-50%) rotate(-3deg) scale(.9);opacity:0;pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1);border:0}
-.l-index .case:hover .pic{opacity:1;transform:translateY(-50%) rotate(-3deg) scale(1)}
+.l-index .case .pic{position:absolute;z-index:5;right:var(--px,16%);top:50%;width:clamp(220px,28vw,420px);transform:translateY(var(--py,-50%)) rotate(var(--pr,-3deg)) scale(.9);opacity:0;pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1);border:0}
+.l-index .case:hover .pic{opacity:1;transform:translateY(var(--py,-50%)) rotate(var(--pr,-3deg)) scale(1)}
+.l-index .case:nth-child(6n+1){--px:6%;--pr:-6deg;--py:-58%}.l-index .case:nth-child(6n+2){--px:20%;--pr:5deg;--py:-40%}.l-index .case:nth-child(6n+3){--px:2%;--pr:-2deg;--py:-50%}.l-index .case:nth-child(6n+4){--px:24%;--pr:8deg;--py:-62%}.l-index .case:nth-child(6n+5){--px:14%;--pr:-9deg;--py:-44%}.l-index .case:nth-child(6n){--px:22%;--pr:3deg;--py:-56%}
 /* 2 mosaic */
 .l-mosaic{grid-template-columns:repeat(6,1fr);gap:28px}
 .l-mosaic .case{grid-column:span 2}
@@ -571,7 +572,7 @@ html,body{overflow-x:clip}
       <h2 class="eyebrow">About <i>me</i></h2>
       <div class="about">
         <div>
-          <p class="big"><span class="px">Ten years</span> of turning products people have never heard of into brands they remember.</p>
+          <p class="big"><span class="px">11 YEARS</span> of turning products people have never heard of into brands they remember.</p>
           <p>I started in branding studios, spent four years leading design at a gamification studio, where our loyalty games for banks and telecom reached over 30 million people, and moved into Web3 in 2024.</p>
           <p>Today I work in-house in Dubai on brand, campaign visuals and video. I like systems: a good template library is the reason a team can ship 300 localized campaigns without losing the brand.</p>
           <div class="clients"><span>OneBullEx</span><span>A-ADS</span><span>Sber</span><span>Rostelecom</span><span>MegaFon</span><span>Danone</span><span>Scotch</span><span>Dashly</span></div>
