@@ -1355,7 +1355,7 @@ html,body{overflow-x:clip}
     function cw(c){if(!(c in W)){probe.textContent=c===' '?'\u00a0':c;W[c]=probe.getBoundingClientRect().width+fs*.06}return W[c]}
     var circ=2*Math.PI*R,html=[];
     ROWS.forEach(function(PH,r){
-      var txt='',tot=0,q=0;while(true){var ch=PH[q%PH.length];if(tot+cw(ch)>circ)break;txt+=ch;tot+=cw(ch);q++}
+      var pw=0;for(var j=0;j<PH.length;j++)pw+=cw(PH[j]);var n=Math.max(1,Math.round(circ/pw)),txt=PH.repeat(n),tot=pw*n;
       var k=circ/tot,pos=0,h='';
       for(var i=0;i<txt.length;i++){var c=txt[i],w=cw(c)*k;if(c!==' ')h+='<b style="font-size:'+fs+'px;transform:rotateY('+((pos+w/2)/circ*360).toFixed(2)+'deg) translateZ('+R+'px) translate(-50%,-50%)">'+c+'</b>';pos+=w}
       html.push('<div class="row" data-r="'+r+'" style="top:'+((r-.5)*fs*1.05).toFixed(1)+'px">'+h+'</div>');
@@ -1366,7 +1366,7 @@ html,body{overflow-x:clip}
   }
   function loop(now){
     var hr=hero.getBoundingClientRect(),r=ph.getBoundingClientRect(),cx=r.left-hr.left+r.width/2,cy=r.top-hr.top+r.height*.62;
-    var R=Math.round(Math.min(r.width*.74,hr.width-cx-8)),fs=Math.max(16,Math.round(r.width/9));
+    var R=Math.round(Math.min(r.width*.6,hr.width-cx-8)),fs=Math.max(11,Math.round(r.width/14));
     var kk=R+'/'+fs;if(kk!==key){key=kk;build(R,fs)}
     rings.forEach(function(rg){rg.style.transform='translate('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px)'});
     var a=still?0:((now||0)-t0)/1000*14;
