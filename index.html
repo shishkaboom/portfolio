@@ -33,15 +33,15 @@ a:focus-visible{outline:2px solid var(--or);outline-offset:3px}
 /* hero */
 .hero{position:relative;overflow:hidden;padding-bottom:56px}
 .star{position:absolute;left:0;right:0;margin-inline:auto;top:calc(max(56px,3.5vw) - min(300px,21vw));width:46vw;max-width:1000px;aspect-ratio:879/717;z-index:0;pointer-events:none}
-.hero .wrap{position:relative;z-index:2}
-.hero h1{margin:48px 0 0;font-weight:300;font-size:clamp(56px,11vw,160px);line-height:.88;letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance}
+.hero .wrap{position:relative;z-index:2}@media (max-width:1300px) and (min-width:701px){.star{top:-8vw;width:34vw;left:auto;right:30vw;margin:0}}@media (max-width:1000px) and (min-width:701px){.star{right:41vw}}@media (max-width:1000px){.lede br{display:none}}
+.hero h1{margin:48px 0 0;font-weight:300;font-size:clamp(56px,8.4vw,150px);line-height:.88;letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance}
 .hero h1 .l2row{display:flex;align-items:flex-end;align-items:last baseline}
-.hero h1 .h1role{flex:0 0 min(400px,30vw);font-family:var(--sans,inherit);font-size:clamp(10px,2.3vw,32px);font-weight:400;letter-spacing:.04em;line-height:1.05;text-transform:uppercase;color:var(--or);padding-right:12px}
+.hero h1 .h1role{flex:0 0 min(340px,22vw);font-family:var(--sans,inherit);font-size:clamp(10px,1.9vw,30px);font-weight:400;letter-spacing:.04em;line-height:1.05;text-transform:uppercase;color:var(--or);padding-right:12px}
 .hero h1 em{display:block;font-family:var(--display);font-style:normal;font-weight:400;text-transform:uppercase;letter-spacing:-.01em;font-size:1em}
-.photo{position:absolute;z-index:2;right:max(16px, 7vw);top:110px;width:clamp(150px,24vw,320px);aspect-ratio:1;object-fit:cover;transform:rotate(-4deg)}
+.photo{position:absolute;z-index:2;right:max(16px, 4vw);top:110px;width:clamp(150px,20vw,300px);aspect-ratio:1;object-fit:cover;transform:rotate(-4deg)}
 .role{margin-top:28px;font-size:clamp(15px,1.6vw,20px);font-weight:500;letter-spacing:.06em;text-transform:uppercase;line-height:1.35}
 .role span{display:block;color:var(--or)}
-.lede{max-width:56ch;margin-top:20px;color:#33312e;font-size:17px}
+.lede{max-width:min(56ch,62vw);margin-top:20px;color:#33312e;font-size:17px}
 
 /* stats */
 .stats{position:relative;z-index:2;background:var(--bg);display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
@@ -198,8 +198,6 @@ a:focus-visible{outline:2px solid var(--or);outline-offset:3px}
 }
 @media (max-width:520px){
   .nav .links a.hide-s{display:none}
-  .photo{width:110px;top:96px}
-  .hero h1{margin-top:150px}
 }
 
 /* collage: full-bleed, broken grid of work tiles */
@@ -485,8 +483,9 @@ html,body{overflow-x:clip}
   .l-index .case:hover h3{transform:none}
   .stats div span,.skills li span,.h1role,dt,.nums span{font-size:12px!important}
   .drag{touch-action:auto;cursor:auto}
-  .photo{left:20px;right:auto}
-  .star{left:auto;right:12px;margin:0;top:72px;width:44vw}.star path{stroke-width:1px}
+  .photo{left:20px;right:auto;top:90px;width:min(170px,32vw)}
+  .hero h1{margin-top:calc(min(170px,32vw) + 64px)}
+  .star{left:auto;right:12px;margin:0;top:72px;width:44vw}.star path,.cstar path,.ft-star path{stroke-width:1px}
   .hero h1 .l2row{align-items:flex-end;align-items:last baseline}
   .hero h1 em{font-size:.78em}
   .hero h1 .h1role{flex:0 0 auto;white-space:nowrap;letter-spacing:.02em;padding-right:10px}
@@ -507,7 +506,7 @@ html,body{overflow-x:clip}
     <div class="wrap">
       <nav class="nav"><a href="#home">S. Loginova</a><div class="links"><a href="#work">Work</a><a href="#about" class="hide-s">About</a><a href="#contact">Contact</a></div></nav>
       <h1>Svetlana<span class="l2row"><span class="h1role">Senior Brand &amp;<br>Visual Designer</span><em>Loginova</em></span></h1>
-      <p class="lede">I build brands, campaign visuals and video for crypto and fintech products,<br>and the template systems that let marketing teams ship them fast.<br>Based in Dubai.</p>
+      <p class="lede">I build brands, campaign visuals and video for crypto and fintech products, <br>and the template systems that let marketing teams ship them fast. <br>Based in Dubai.</p>
     </div>
   </div>
   <div class="wrap">
