@@ -25,13 +25,13 @@ a{color:inherit}
 .nav a{text-decoration:none;color:var(--fg)}
 .nav .links{display:flex;gap:24px}
 .nav .links a{color:var(--fg);opacity:.85}
-.nav .links{gap:28px}.nav .links a{font-size:32px;line-height:1;letter-spacing:.04em;padding:5px;margin:-5px;transition:background .15s,color .15s}
+.nav .links{gap:28px;margin-left:auto}.nav .links a{font-size:32px;line-height:1;letter-spacing:.04em;padding:5px;margin:-5px;transition:background .15s,color .15s}
 .nav .links a:hover,.nav .links a:focus-visible{opacity:1;color:#fff;background:var(--or)}
 a:focus-visible{outline:2px solid var(--or);outline-offset:3px}
 
 /* hero */
 .hero{position:relative;overflow:hidden;padding-bottom:56px}
-.star{position:absolute;right:17vw;top:calc(max(56px,3.5vw) - min(300px,21vw));width:46vw;max-width:1000px;aspect-ratio:879/717;z-index:0;pointer-events:none}
+.star{position:absolute;left:0;right:0;margin-inline:auto;top:calc(max(56px,3.5vw) - min(300px,21vw));width:46vw;max-width:1000px;aspect-ratio:879/717;z-index:0;pointer-events:none}
 .hero .wrap{position:relative;z-index:2}
 .hero h1{margin:48px 0 0;font-weight:300;font-size:clamp(56px,11vw,160px);line-height:.88;letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance}
 .hero h1 .l2row{display:flex;align-items:center}
@@ -497,7 +497,7 @@ html,body{overflow-x:clip}
     <img class="photo drag" draggable="false" src="img/photo.jpg" alt="Svetlana Loginova">
     <div class="ring rb" aria-hidden="true"></div><div class="ring rf" aria-label="Crypto, Fintech, Gamification"></div>
     <div class="wrap">
-      <nav class="nav"><a href="#home">S. Loginova</a><div class="links"><a href="#work">Work</a><a href="#about" class="hide-s">About</a><a href="#contact">Contact</a></div></nav>
+      <nav class="nav"><div class="links"><a href="#work">Work</a><a href="#about" class="hide-s">About</a><a href="#contact">Contact</a></div></nav>
       <h1>Svetlana<span class="l2row"><span class="h1role">Senior Brand &amp;<br>Visual Designer</span><em>Loginova</em></span></h1>
       <p class="lede">I build brands, campaign visuals and video for crypto and fintech products,<br>and the template systems that let marketing teams ship them fast.<br>Based in Dubai.</p>
     </div>
