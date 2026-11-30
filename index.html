@@ -25,7 +25,7 @@ a{color:inherit}
 .nav a{text-decoration:none;color:var(--fg)}
 .nav .links{display:flex;gap:24px}
 .nav .links a{color:var(--fg);opacity:.85}
-.nav .links{gap:28px;margin-left:auto}.nav .links a{font-size:32px;line-height:1;letter-spacing:.04em;padding:5px;margin:-5px;transition:background .15s,color .15s}
+.nav .links{gap:28px;margin-left:auto}.nav .links a{font-size:26px;line-height:1;letter-spacing:.04em;padding:5px;margin:-5px;transition:background .15s,color .15s}
 .nav .links a:hover,.nav .links a:focus-visible{opacity:1;color:#fff;background:var(--or)}
 a:focus-visible{outline:2px solid var(--or);outline-offset:3px}
 
@@ -52,7 +52,7 @@ a:focus-visible{outline:2px solid var(--or);outline-offset:3px}
 
 /* section heads */
 .sec{padding-block:72px 24px}
-.eyebrow{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--or);margin:0 0 28px}
+.eyebrow{display:flex;align-items:center;gap:14px;font-weight:300;font-size:clamp(34px,4.2vw,64px);line-height:.95;letter-spacing:-.01em;text-transform:uppercase;color:var(--fg);margin:0 0 28px}
 .eyebrow:after{content:none}
 
 /* cases */
@@ -354,7 +354,7 @@ a.ft-cta:hover .l2 i,a.ft-cta:focus-visible .l2 i{background:var(--or);color:#ff
 .lay-sw button.on{background:var(--or);opacity:1}
 .lay-sw span{color:#fff;opacity:.5;padding:10px 6px 10px 12px}
 /* 1 index */
-.l-index{display:block;border-top:1px solid var(--line)}
+.l-index{display:block}
 .l-index .case{position:relative;display:grid;grid-template-columns:70px 1fr auto;align-items:baseline;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
 .l-index .case::before{content:"0" counter(cs);font:400 14px var(--sans);color:var(--mut);letter-spacing:.1em}
 .l-index .case .meta{display:contents}
@@ -532,7 +532,7 @@ html,body{overflow-x:clip}
       <h2 class="eyebrow">Selected work</h2>
       <div class="cases l-index">
         <a class="case" href="#onebullex">
-          <div class="pic"><div class="tile or"><small>Rebrand · Video production</small><b>100+<br>videos</b></div></div>
+          <div class="pic"><img src="img/ob-cover.jpg" alt="OneBullEx TradFi: app chart surrounded by stock, ETF and commodity tickers"></div>
           <div class="meta"><h3>OneBullEx</h3><span class="tags">2025 — now</span></div>
           <p>Rebrand of an AI-driven futures trading platform and a video production line launched from scratch in three languages.</p>
         </a>
