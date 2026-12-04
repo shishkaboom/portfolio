@@ -181,7 +181,7 @@ a:focus-visible{outline:2px solid var(--or);outline-offset:3px}
 .reel:not(.on) .snd{background:#0c0c0c}
 @media (max-width:1100px){.reels{column-count:3}}
 @media (max-width:700px){.reels{column-count:2;column-gap:10px}.reel{margin-bottom:10px}}
-.vids figcaption a{color:var(--or);text-decoration:none;white-space:nowrap}
+figcaption.lnk{display:flex;justify-content:space-between;gap:16px}.vids figcaption a,figcaption a.ext{color:var(--or);text-decoration:none;white-space:nowrap}
 .icons{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
 .icons figure{margin:0;min-width:0}
 .icons img{width:100%;aspect-ratio:1;object-fit:contain;background:#f9f9f9;border:1px solid var(--line)}
@@ -1113,7 +1113,7 @@ html,body{overflow-x:clip}
           <li>An identity for a Web3 podcast about marketing in the post-search era: a radiating sun sign, Archivo Expanded type, ASCII art textures and a red, black and light grey palette.</li>
         </ul>
         <div class="gallery">
-          <figure class="wide"><img src="img/br-do.jpg" alt="Decoding Oblivion identity board: sun sign, Archivo Expanded type, ASCII art, red palette and podcast covers" loading="lazy"></figure>
+          <figure class="wide"><img src="img/br-do.jpg" alt="Decoding Oblivion identity board: sun sign, Archivo Expanded type, ASCII art, red palette and podcast covers" loading="lazy"><figcaption class="lnk"><span>Web3 podcast</span><a class="ext" href="https://www.youtube.com/@Decoding-Oblivion" target="_blank" rel="noopener">Watch on YouTube ↗</a></figcaption></figure>
         </div>
       </div>
     </div>
