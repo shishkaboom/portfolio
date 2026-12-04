@@ -88,6 +88,7 @@ a:focus-visible{outline:2px solid var(--or);outline-offset:3px}
 .case h3{margin:0;font-size:22px;font-weight:500;letter-spacing:-.01em}
 .case h3 i{font-style:normal;font-family:var(--display);font-weight:400;color:var(--or);font-size:1.12em}
 .case .tags{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.case .ctags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.case .ctags span{font-size:12px;line-height:1;letter-spacing:.02em;padding:6px 10px;border-radius:999px;background:#efeeeb;color:var(--mut);white-space:nowrap}
 .case p{margin:6px 0 0;color:#4a4743;max-width:52ch}
 .soon{position:absolute;right:14px;bottom:14px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border:1px solid currentColor;color:var(--mut)}
 .tile.or + .soon{color:#4a4743}
@@ -373,6 +374,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){*{transition:
 .l-index .case:hover h3{transform:translateX(18px);color:var(--or)}
 .l-index .case:hover h3 i{color:var(--fg)}
 .l-index .case p{display:none}
+.l-index .case .ctags{grid-column:2/-1;margin-top:-4px}
 .l-index .case .pic{position:absolute;z-index:5;right:var(--px,16%);top:50%;width:clamp(220px,28vw,420px);transform:translateY(var(--py,-50%)) rotate(var(--pr,-3deg)) scale(.9);opacity:0;pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1);border:0}
 .l-index .case:hover .pic{opacity:1;transform:translateY(var(--py,-50%)) rotate(var(--pr,-3deg)) scale(1)}
 .l-index .case:nth-child(6n+1){--px:6%;--pr:-6deg;--py:-58%}.l-index .case:nth-child(6n+2){--px:20%;--pr:5deg;--py:-40%}.l-index .case:nth-child(6n+3){--px:calc(2% + 500px);--pr:-2deg;--py:-50%}.l-index .case:nth-child(6n+4){--px:24%;--pr:8deg;--py:-62%}.l-index .case:nth-child(6n+5){--px:14%;--pr:-9deg;--py:-44%}.l-index .case:nth-child(6n){--px:22%;--pr:3deg;--py:-56%}
@@ -494,6 +496,7 @@ html,body{overflow-x:clip}
   .l-index .case .tags{grid-row:1;grid-column:2;justify-self:end;font-size:12px}
   .l-index .case h3{grid-row:2;grid-column:1/-1;font-size:calc((100vw - 48px) * .1352);white-space:nowrap;letter-spacing:-.01em}
   .l-index .case:hover h3{transform:none}
+  .l-index .case .ctags{grid-row:3;grid-column:1/-1;margin-top:2px}
   .stats div span,.skills li span,.h1role,dt,.nums span{font-size:12px!important}
   .drag{touch-action:auto;cursor:auto}
   .photo{left:20px;right:auto;top:90px;width:min(170px,32vw)}
@@ -557,31 +560,37 @@ html,body{overflow-x:clip}
         <a class="case" href="#onebullex">
           <div class="pic"><img src="img/ob-cover.jpg" alt="OneBullEx TradFi: app chart surrounded by stock, ETF and commodity tickers"></div>
           <div class="meta"><h3>OneBullEx</h3><span class="tags">2025 — now</span></div>
+          <div class="ctags"><span>Rebrand</span><span>Brand book</span><span>Video production</span><span>Social &amp; ads</span><span>Templates</span></div>
           <p>Rebrand of an AI-driven futures trading platform and a video production line launched from scratch in three languages.</p>
         </a>
         <a class="case" href="#a-ads-group">
           <div class="pic pic-fish"><video src="img/fish-mp4.mp4" poster="img/ma-3d1.png" autoplay muted loop playsinline aria-label="MAADS 3D goldfish swimming on black"></video></div>
           <div class="meta"><h3>A-ADS Group</h3><span class="tags">2024 — 2025</span></div>
+          <div class="ctags"><span>Social media</span><span>Mascot</span><span>Illustrations</span><span>Landing pages</span><span>Events</span><span>HR brand</span></div>
           <p>Brand, social media and conference design for a crypto advertising network and its brands SLISE and MAADS.</p>
         </a>
         <a class="case" href="#games">
           <div class="pic"><img src="img/g-cover3.jpg" alt="Rev Games crocodile mascot holding a gamepad"></div>
           <div class="meta"><h3>Gamification</h3><span class="tags">2021 — 2024</span></div>
+          <div class="ctags"><span>Game art</span><span>UX/UI</span><span>3D</span><span>Mascots</span><span>Loyalty programs</span></div>
           <p>Loyalty games for Sber, Rostelecom, MegaFon and Beeline, plus an indie game: 850K+ players and ×5 spend per player.</p>
         </a>
         <a class="case" href="#revgames">
           <div class="pic"><img src="img/rg-cover.jpg" alt="Rev Games crocodile logo stickers with stars and lightning"></div>
           <div class="meta"><h3>Rev Games</h3><span class="tags">Brand identity</span></div>
+          <div class="ctags"><span>Logo</span><span>Visual identity</span><span>Pattern</span><span>Social templates</span></div>
           <p>A bolder logo, a casual voice and a colour system for the gamification studio where I led design.</p>
         </a>
         <a class="case" href="#travel">
           <div class="pic"><img src="img/kn-cover.jpg" alt="KN travel school logo on a purple palm-leaf pattern"></div>
           <div class="meta"><h3>Travel Branding</h3><span class="tags">Personal brand</span></div>
+          <div class="ctags"><span>Monogram</span><span>Personal brand</span><span>Social templates</span><span>Merch</span></div>
           <p>A monogram with a north star for a travel blogger and her travel school, with social templates and merch.</p>
         </a>
         <a class="case" href="#sports">
           <div class="pic"><img src="img/sp-cover.jpg" alt="SPORT lettering with a freestyle footballer in orange and blue"></div>
           <div class="meta"><h3>Sports illustration</h3><span class="tags">Illustration · Posters</span></div>
+          <div class="ctags"><span>Posters</span><span>T-shirts</span><span>Lettering</span><span>Stickers</span></div>
           <p>Freestyle football championship posters, T-shirts, a Telegram sticker pack and betting banners.</p>
         </a>
       </div>
