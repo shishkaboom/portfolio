@@ -800,7 +800,7 @@ html,body{overflow-x:clip}
           <figure class="reel"><video data-src="img/rv-zh-mid-autumn-festival.mp4" poster="img/rp-zh-mid-autumn-festival.jpg" style="aspect-ratio:16/9" muted loop playsinline preload="none" aria-label="OneBullEx video: Mid-Autumn Festival"></video><span class="snd" aria-hidden="true"></span></figure>
           <figure class="reel"><video data-src="img/rv-obex-new-listing2.mp4" poster="img/rp-obex-new-listing2.jpg" style="aspect-ratio:16/9" muted loop playsinline preload="none" aria-label="OneBullEx video: New listing"></video><span class="snd" aria-hidden="true"></span></figure>
         </div>
-        <h3 class="reels-h">Social &amp; ads<small>22 videos · tap to play</small></h3>
+        <h3 class="reels-h">Social &amp; ads<small>22 videos · tap to watch with sound</small></h3>
         <div class="reels">
           <figure class="reel"><video data-src="img/rv-reel-22.mp4" poster="img/rp-reel-22.jpg" style="aspect-ratio:9/16" muted loop playsinline preload="none" aria-label="OneBullEx video: social reel"></video><span class="snd" aria-hidden="true"></span></figure>
           <figure class="reel"><video data-src="img/rv-spartans3-v4-final-1080.mp4" poster="img/rp-spartans3-v4-final-1080.jpg" style="aspect-ratio:1/1" muted loop playsinline preload="none" aria-label="OneBullEx video: Spartans"></video><span class="snd" aria-hidden="true"></span></figure>
@@ -1605,6 +1605,17 @@ addEventListener('blur',function(){document.documentElement.classList.remove('pr
 })();
 </script>
 
+<script>
+/* social video grid: load and play muted while on screen; a click opens the video in the lightbox with sound */
+(function(){
+  var tiles=[].slice.call(document.querySelectorAll('.reel'));if(!tiles.length)return;
+  function v(t){return t.querySelector('video')}
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){var vid=v(e.target);
+    if(e.isIntersecting){if(!vid.src)vid.src=vid.dataset.src;var p=vid.play();if(p&&p.catch)p.catch(function(){})}else if(vid.src)vid.pause()})},{threshold:.35}):null;
+  tiles.forEach(function(t){if(io)io.observe(t);else{v(t).src=v(t).dataset.src;v(t).autoplay=true}});
+})();
+</script>
+
 <div class="lb" role="dialog" aria-modal="true" aria-label="Media viewer"><img alt=""><video controls playsinline></video><button class="pv" aria-label="Previous"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><button class="nx" aria-label="Next"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button><button class="x" aria-label="Close"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="lbc"></span></div>
 <script>
 /* page loader: blue pixel mosaic with a pixel counter 000-100, then the pixels fall away in random order */
@@ -1628,7 +1639,7 @@ addEventListener('blur',function(){document.documentElement.classList.remove('pr
 (function(){
   var lb=document.querySelector('.lb'),im=lb.querySelector('img'),vd=lb.querySelector('video'),ct=lb.querySelector('.lbc'),list=[],i=0,x0=null;
   function ok(t){if(t&&t.tagName==='VIDEO'&&t.closest('.reel'))return true;return t&&t.tagName==='IMG'&&t.closest('figure')&&!t.closest('a')&&t.closest('[id^="v-"]')&&!t.closest('#v-home')}
-  function show(){var e=list[i];vd.pause();if(e.tagName==='VIDEO'){lb.classList.add('isv');im.removeAttribute('src');vd.poster=e.poster;vd.src=e.dataset.src||e.src;vd.muted=false;var p=vd.play();if(p&&p.catch)p.catch(function(){})}else{lb.classList.remove('isv');vd.removeAttribute('src');vd.load();im.src=e.currentSrc||e.src;im.alt=e.alt||''}ct.textContent=(i+1)+' / '+list.length;lb.querySelector('.pv').style.display=lb.querySelector('.nx').style.display=list.length>1?'':'none'}
+  function show(){var e=list[i];vd.pause();if(e.tagName==='VIDEO'){lb.classList.add('isv');im.removeAttribute('src');vd.poster=e.poster;vd.src=e.dataset.src||e.src;vd.currentTime=0;vd.muted=false;var p=vd.play();if(p&&p.catch)p.catch(function(){})}else{lb.classList.remove('isv');vd.removeAttribute('src');vd.load();im.src=e.currentSrc||e.src;im.alt=e.alt||''}ct.textContent=(i+1)+' / '+list.length;lb.querySelector('.pv').style.display=lb.querySelector('.nx').style.display=list.length>1?'':'none'}
   function open(e){var v=e.closest('[id^="v-"]');list=[].slice.call(v.querySelectorAll('figure img, .reel video')).filter(ok);i=list.indexOf(e);show();lb.classList.add('open');requestAnimationFrame(function(){lb.classList.add('vis')});document.documentElement.style.overflow='hidden'}
   function close(){vd.pause();lb.classList.remove('vis');setTimeout(function(){lb.classList.remove('open')},200);document.documentElement.style.overflow=''}
   function go(d){i=(i+d+list.length)%list.length;show()}
