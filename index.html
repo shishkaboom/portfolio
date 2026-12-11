@@ -65,6 +65,10 @@ a:focus-visible{outline:2px solid var(--or);outline-offset:3px}
 
 /* section heads */
 .sec{padding-block:72px 24px}
+/* 2026-12-11 calmer home: works right after the hero, stats live in About */
+#work{padding-top:24px}
+#about .stats{margin-top:56px}
+@media (max-width:700px){.hero{padding-bottom:24px}#work{padding-top:8px}#about .stats{margin-top:40px}}
 .eyebrow{display:block;font-weight:400;font-size:32px;line-height:1.05;letter-spacing:.04em;text-transform:uppercase;color:var(--fg);margin:0 0 28px}
 .eyebrow:after{content:none}
 
@@ -514,43 +518,14 @@ html,body{overflow-x:clip}
 <!-- HOME -->
 <section class="view" id="v-home">
   <div class="hero">
-    <svg class="star" viewBox="0 0 879 717" aria-hidden="true"><defs><radialGradient id="sg-hero" cx="0" cy="0" r="1" gradientTransform="matrix(-550.93 31.6797 -403.012 -598.026 461.336 312.421)" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#0022FF"/></radialGradient></defs><path d="M363.496 386.533L0 495.587L377.672 303.916L191.662 128.769L436.196 241.127L535.331 0L527.694 212.832L777.149 73.2701L573.049 271.274L879 303.916L518.808 350.182L535.331 627.774L436.196 386.533L152.008 717L363.496 386.533Z" fill="#0022FF"/></svg>
     <img class="photo drag" draggable="false" src="img/photo.jpg" alt="Svetlana Loginova">
-    <div class="ring rb" aria-hidden="true"></div><div class="ring rf" aria-label="Crypto, Fintech, Gamification"></div>
-    <div class="wrap">
+        <div class="wrap">
       <nav class="nav"><a href="#home">S. Loginova</a><div class="links"><a href="#work">Work</a><a href="#about" class="hide-s">About</a><a href="#contact">Contact</a></div></nav>
       <h1>Svetlana<span class="l2row"><span class="h1role">Senior Brand &amp;<br>Visual Designer</span><em>Loginova</em></span></h1>
       <p class="lede">I build brands, campaign visuals and video for crypto and fintech products, <br>and the template systems that let marketing teams ship them fast. <br>Based in Dubai.</p>
     </div>
   </div>
   <div class="wrap">
-    <div class="stats">
-      <div><b>11+</b><span>years in design</span></div>
-      <div><b>30M+</b><span>users reached by games</span></div>
-      <div><b>100+</b><span>brand videos, 3 languages</span></div>
-      <div><b>300+</b><span>localized campaigns</span></div>
-      <div><b>8</b><span>design guides</span></div>
-      <div><b>15</b><span>mentored junior / middle designers</span></div>
-    </div>
-    <section class="skills" aria-label="Skills and experience">
-      <h2>Skills <i>&amp;</i><br>Experience</h2>
-      <ul class="tools">
-        <li>Figma <span>design systems, libraries, collaboration</span></li>
-        <li>Adobe Creative Suite <span>Photoshop, Illustrator, After Effects</span></li>
-        <li>Blender <span>visual assets, animation</span></li>
-        <li>Higgsfield <span>AI image &amp; video generation</span></li>
-        <li>Claude <span>AI workflows, prototyping</span></li>
-      </ul>
-      <ul>
-        <li>Branding &amp; visual identity</li>
-        <li>Social media &amp; marketing design</li>
-        <li>3D/2D visuals &amp; illustration</li>
-        <li>UI/UX and digital product design</li>
-        <li>Video production</li>
-        <li>AI image &amp; video generation</li>
-      </ul>
-    </section>
-
     <div class="sec" id="work">
       <h2 class="eyebrow">Selected <i>works</i></h2>
       <div class="cases l-index">
@@ -619,6 +594,33 @@ html,body{overflow-x:clip}
           <a class="cv-btn" href="CV_Svetlana_Loginova.pdf" target="_blank" rel="noopener" download>Download CV <span>PDF ↓</span></a>
         </div>
       </div>
+
+    <div class="stats">
+      <div><b>11+</b><span>years in design</span></div>
+      <div><b>30M+</b><span>users reached by games</span></div>
+      <div><b>100+</b><span>brand videos, 3 languages</span></div>
+      <div><b>300+</b><span>localized campaigns</span></div>
+      <div><b>8</b><span>design guides</span></div>
+      <div><b>15</b><span>mentored junior / middle designers</span></div>
+    </div>
+    <section class="skills" aria-label="Skills and experience">
+      <h2>Skills <i>&amp;</i><br>Experience</h2>
+      <ul class="tools">
+        <li>Figma <span>design systems, libraries, collaboration</span></li>
+        <li>Adobe Creative Suite <span>Photoshop, Illustrator, After Effects</span></li>
+        <li>Blender <span>visual assets, animation</span></li>
+        <li>Higgsfield <span>AI image &amp; video generation</span></li>
+        <li>Claude <span>AI workflows, prototyping</span></li>
+      </ul>
+      <ul>
+        <li>Branding &amp; visual identity</li>
+        <li>Social media &amp; marketing design</li>
+        <li>3D/2D visuals &amp; illustration</li>
+        <li>UI/UX and digital product design</li>
+        <li>Video production</li>
+        <li>AI image &amp; video generation</li>
+      </ul>
+    </section>
 
       <!-- About variants (switcher) -->
       <div class="av av-time">
@@ -1584,25 +1586,6 @@ html,body{overflow-x:clip}
 addEventListener('pointerdown',function(e){if(e.button===0&&e.pointerType==='mouse')document.documentElement.classList.add('pressing')},true);
 addEventListener('pointerup',function(){document.documentElement.classList.remove('pressing')},true);
 addEventListener('blur',function(){document.documentElement.classList.remove('pressing')});
-</script>
-<script>
-/* watching wolf: pupils follow the cursor, it dozes off when the mouse rests, and flinches when poked */
-(function(){
-  var w=document.createElement('div');w.className='wwolf';w.title='Wolf';
-  w.innerHTML='<div class="wf"><img src="img/wolf-blank.png" alt="Sveta’s wolf character watching the cursor" draggable="false"><div class="eye l"><i class="pu"></i></div><div class="eye r"><i class="pu"></i></div></div><span class="zz">z z</span>';
-  document.body.appendChild(w);
-  var pus=[].slice.call(w.querySelectorAll('.pu')),idle,mx=innerWidth/2,my=innerHeight/2;
-  function look(x,y){pus.forEach(function(p){var e=p.parentNode.getBoundingClientRect(),cx=e.left+e.width/2,cy=e.top+e.height/2,dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy)||1,k=Math.min(1,d/300);
-    p.style.transform='translate(calc(-50% + '+(-dx/d*k*e.width*.28).toFixed(1)+'px),calc(-50% + '+(dy/d*k*e.height*.2).toFixed(1)+'px))'})}
-  function wake(){w.classList.remove('sleep');clearTimeout(idle);idle=setTimeout(function(){w.classList.add('sleep')},6000)}
-  pus.forEach(function(p){p.style.transform='translate(-50%,-50%)'});
-  if(matchMedia('(pointer:coarse)').matches){setInterval(function(){look(Math.random()*innerWidth,Math.random()*innerHeight)},1800)}
-  else addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;look(mx,my);wake()},{passive:true});
-  addEventListener('scroll',function(){look(mx,my)},{passive:true});
-  w.addEventListener('click',function(){w.classList.remove('flinch');void w.offsetWidth;w.classList.add('flinch');wake();
-    pus.forEach(function(p){p.style.height='40%';setTimeout(function(){p.style.height=''},700)})});
-  wake();
-})();
 </script>
 
 <script>
