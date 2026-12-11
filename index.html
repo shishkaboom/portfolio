@@ -372,9 +372,9 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){*{transition:
 .l-index .case:hover h3 i{color:var(--fg)}
 .l-index .case p{display:none}
 .l-index .case .ctags{grid-column:2/-1;margin-top:-4px}
-.l-index .case .pic{position:absolute;z-index:5;right:var(--px,16%);top:50%;width:clamp(220px,28vw,420px);transform:translateY(var(--py,-50%)) rotate(var(--pr,-3deg)) scale(.9);opacity:0;pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1);border:0}
-.l-index .case:hover .pic{opacity:1;transform:translateY(var(--py,-50%)) rotate(var(--pr,-3deg)) scale(1)}
-.l-index .case:nth-child(6n+1){--px:6%;--pr:-6deg;--py:-58%}.l-index .case:nth-child(6n+2){--px:20%;--pr:5deg;--py:-40%}.l-index .case:nth-child(6n+3){--px:calc(2% + 500px);--pr:-2deg;--py:-50%}.l-index .case:nth-child(6n+4){--px:24%;--pr:8deg;--py:-62%}.l-index .case:nth-child(6n+5){--px:14%;--pr:-9deg;--py:-44%}.l-index .case:nth-child(6n){--px:22%;--pr:3deg;--py:-56%}
+.l-index .case .pic{position:fixed;z-index:5;left:0;top:0;width:clamp(220px,28vw,420px);transform:translate3d(calc(var(--mx,-999px) + 40px),calc(var(--my,-999px) + 40px),0);opacity:0;pointer-events:none;transition:opacity .2s;border:0}
+.l-index .case:hover .pic{opacity:1}
+.l-index .case:hover .pic img{transform:none}
 /* 2 mosaic */
 .l-mosaic{grid-template-columns:repeat(6,1fr);gap:28px}
 .l-mosaic .case{grid-column:span 2}
@@ -1616,6 +1616,10 @@ addEventListener('blur',function(){document.documentElement.classList.remove('pr
 })();
 </script>
 
+<script>
+/* case list: the hover preview follows the cursor, 40px down and right of it */
+(function(){var r=document.documentElement;addEventListener('mousemove',function(e){r.style.setProperty('--mx',e.clientX+'px');r.style.setProperty('--my',e.clientY+'px')},{passive:true})})();
+</script>
 <div class="lb" role="dialog" aria-modal="true" aria-label="Media viewer"><img alt=""><video controls playsinline></video><button class="pv" aria-label="Previous"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><button class="nx" aria-label="Next"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button><button class="x" aria-label="Close"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="lbc"></span></div>
 <script>
 /* page loader: blue pixel mosaic with a pixel counter 000-100, then the pixels fall away in random order */
