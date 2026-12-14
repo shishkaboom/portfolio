@@ -68,6 +68,19 @@ a:focus-visible{outline:2px solid var(--or);outline-offset:3px}
 /* 2026-12-11 calmer home: works right after the hero, stats live in About */
 #work{padding-top:24px}
 #about .stats{margin-top:56px}
+/* 2026-12-14 Skills & Experience: chips on the left, job table on the right, both labels on one line */
+.skx{display:grid;grid-template-columns:1fr 2fr;column-gap:clamp(32px,4vw,64px);padding:clamp(32px,3.5vw,52px) 0 clamp(40px,4vw,64px)}
+.skx h2{grid-column:1/-1;margin:0 0 32px;font-weight:400;font-size:32px;line-height:1.05;letter-spacing:.04em;text-transform:uppercase}
+.skx h2 i{font-style:normal;font-family:var(--display);color:var(--or);line-height:0}
+.skx-lbl{margin:0 0 16px;font-weight:400;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.skx .chips{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.skx .chips li{border:1px solid var(--line);border-radius:40px;padding:8px 14px;font-size:15px;line-height:1.2}
+.skx .jobs{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.skx .jobs li{display:grid;grid-template-columns:140px 1fr 1fr;gap:16px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line);font-size:17px}
+.skx .jobs span{font-size:13px;letter-spacing:.06em;color:var(--mut)}
+.skx .jobs b{font-weight:500}.skx .jobs b i{font-style:normal;font-weight:400;color:var(--mut)}
+.skx .jobs em{font-style:normal;color:var(--mut)}
+@media (max-width:860px){.skx{grid-template-columns:1fr}.skx-r{margin-top:12px}.skx .jobs li{grid-template-columns:1fr;gap:2px;font-size:16px}}
 /* blue outline star behind the hero photo, centred on it (same look as the footer star) */
 .hero{--pw:clamp(150px,20vw,300px);--pr:max(16px,4vw);--pt:110px}
 .hero .star.ps{left:auto;margin:0;z-index:1;width:calc(var(--pw)*1.5);max-width:none;right:calc(var(--pr) + var(--pw)/2 - var(--pw)*.75);top:calc(var(--pt) + var(--pw)/2 - var(--pw)*.75*717/879)}
@@ -610,23 +623,16 @@ html,body{overflow-x:clip}
       <div><b>8</b><span>design guides</span></div>
       <div><b>15</b><span>mentored junior / middle designers</span></div>
     </div>
-    <section class="skills" aria-label="Skills and experience">
+    <section class="skx" aria-label="Skills and experience">
       <h2>Skills <i>&amp;</i><br>Experience</h2>
-      <ul class="tools">
-        <li>Figma <span>design systems, libraries, collaboration</span></li>
-        <li>Adobe Creative Suite <span>Photoshop, Illustrator, After Effects</span></li>
-        <li>Blender <span>visual assets, animation</span></li>
-        <li>Higgsfield <span>AI image &amp; video generation</span></li>
-        <li>Claude <span>AI workflows, prototyping</span></li>
-      </ul>
-      <ul>
-        <li>Branding &amp; visual identity</li>
-        <li>Social media &amp; marketing design</li>
-        <li>3D/2D visuals &amp; illustration</li>
-        <li>UI/UX and digital product design</li>
-        <li>Video production</li>
-        <li>AI image &amp; video generation</li>
-      </ul>
+      <div class="skx-l">
+        <h3 class="skx-lbl">Expertise</h3><ul class="chips"><li>Brand identity &amp; visual systems</li><li>Campaign key visuals &amp; social media</li><li>Investor &amp; sales decks</li><li>Video production, motion, 2D/3D animation</li><li>Design systems &amp; templates</li><li>Illustration &amp; mascots</li><li>Landing pages</li><li>AI image &amp; video generation, AI avatars</li></ul>
+        <h3 class="skx-lbl">Tools</h3><ul class="chips"><li>Figma</li><li>After Effects</li><li>Photoshop</li><li>Illustrator</li><li>InDesign</li><li>Blender</li><li>Higgsfield</li><li>Claude</li><li>Midjourney</li><li>Recraft</li><li>Nano Banana</li><li>Webflow</li><li>Tilda</li></ul>
+      </div>
+      <div class="skx-r">
+        <h3 class="skx-lbl">Experience</h3>
+        <ol class="jobs"><li><span>2025 — now</span><b>OneBullEx</b><em>Brand Designer</em></li><li><span>2024 — 2025</span><b>A-ADS Group</b><em>Brand &amp; Visual Designer</em></li><li><span>2021 — 2024</span><b>Rev Games</b><em>Design Lead</em></li><li><span>2018 — 2020</span><b>Carrot quest <i>(Dashly)</i></b><em>Marketing Designer</em></li><li><span>2017 — 2018</span><b>Galago digital</b><em>Designer</em></li></ol>
+      </div>
     </section>
 
       <!-- About variants (switcher) -->
